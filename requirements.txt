@@ -1,0 +1,7 @@
+torch
+transformers=0.19.1
+timm
+einops
+geoclip
+reverse_geocoder
+pillow
