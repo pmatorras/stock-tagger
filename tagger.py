@@ -6,7 +6,7 @@ import argparse
 from pathlib import Path
 from models.captioner import Captioner
 from models.geolocator import Geolocator
-from utils.tag_cleaner import clean_tags
+from utils.tag_cleaner import clean_tags, expand_tags
 from exporters.iptc import write_iptc
 from exporters.csv import append_row
 
@@ -28,8 +28,8 @@ def location_to_tags(location_str: str) -> list[str]:
 def process(image_path: str, captioner, geolocator, location_hint: str | None, csv_path: str):
     print(f"\nProcessing: {image_path}")
 
-    caption = captioner.get_caption(image_path)
-    raw_tags = captioner.get_tags(image_path)
+    caption = captioner.get_caption(image_path, location = location_hint)
+    raw_tags = captioner.get_tags(image_path) + captioner.get_tags_from_caption(caption)
     print(f"  Caption: {caption}")
 
     place_tags = []
@@ -43,7 +43,8 @@ def process(image_path: str, captioner, geolocator, location_hint: str | None, c
             place_tags = [t for t in place_tags if t]
             print(f"  Location (GeoCLIP, score={geo['score']:.2f}): {place_tags}")
 
-    keywords = clean_tags(raw_tags, extra=place_tags)
+    expanded_tags = expand_tags(raw_tags)
+    keywords = clean_tags(expanded_tags, extra=place_tags)
     print(f"  Tags ({len(keywords)}): {keywords}")
 
     write_iptc(image_path, caption, keywords)
