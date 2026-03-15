@@ -1,12 +1,17 @@
-import argparse
 import os
-from pathlib import Path
+import warnings
+warnings.filterwarnings("ignore", category=FutureWarning, module="huggingface_hub")
 
+import argparse
+from pathlib import Path
 from models.captioner import Captioner
 from models.geolocator import Geolocator
 from utils.tag_cleaner import clean_tags
 from exporters.iptc import write_iptc
 from exporters.csv import append_row
+
+
+
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".tiff"}
 

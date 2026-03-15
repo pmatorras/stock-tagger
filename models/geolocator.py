@@ -1,7 +1,12 @@
-from geoclip import LocationEncoder
-import reverse_geocoder
 import torch
+_orig_load = torch.load
+torch.load = lambda *a, **kw: _orig_load(*a, **{"weights_only": False, **kw})
+torch.load.__doc__ = _orig_load.__doc__
+
+from geoclip import LocationEncoder  # NOW safe, no warning
+import reverse_geocoder
 from PIL import Image
+
 
 CONFIDENCE_THRESHOLD = 0.35
 

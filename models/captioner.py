@@ -1,6 +1,19 @@
 from transformers import AutoProcessor, AutoModelForCausalLM
 from PIL import Image
 import torch
+import transformers.dynamic_module_utils as dmu
+
+_original_check = dmu.check_imports
+
+def _patched_check(filename):
+    try:
+        return _original_check(filename)
+    except ImportError as e:
+        if "flash_attn" in str(e):
+            return []  # skip flash_attn requirement
+        raise
+
+dmu.check_imports = _patched_check
 
 MODEL_ID = "microsoft/Florence-2-base"
 
