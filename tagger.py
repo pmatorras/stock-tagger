@@ -9,7 +9,7 @@ from models.geolocator import Geolocator
 from utils.tag_cleaner import clean_tags, expand_tags
 from exporters.iptc import write_iptc
 from exporters.csv import append_row
-
+from utils.category_picker import pick_categories
 
 
 
@@ -31,6 +31,7 @@ def process(image_path: str, captioner, geolocator, location_hint: str | None, c
     caption = captioner.get_caption(image_path, location = location_hint)
     raw_tags = captioner.get_tags(image_path) + captioner.get_tags_from_caption(caption)
     print(f"  Caption: {caption}")
+    
 
     place_tags = []
     if location_hint:
@@ -47,8 +48,11 @@ def process(image_path: str, captioner, geolocator, location_hint: str | None, c
     keywords = clean_tags(expanded_tags, extra=place_tags)
     print(f"  Tags ({len(keywords)}): {keywords}")
 
+    categories = pick_categories(caption, keywords)  
+    print(f" Categories: {categories}")
+    
     write_iptc(image_path, caption, keywords)
-    append_row(csv_path, image_path, caption, keywords)
+    append_row(csv_path, image_path, caption, keywords, categories)
 
 def main():
     parser = argparse.ArgumentParser(description="Stock photo tagger")
