@@ -12,6 +12,15 @@ Automatically generate captions, keywords, and IPTC metadata for stock photos us
 
 ## Installation
 
+### System Dependencies
+This project requires **ExifTool** to write IPTC metadata to images.
+
+- **Windows**: Download the [Windows Executable](https://exiftool.org), rename `exiftool(-k).exe` to `exiftool.exe`, and add its folder to your **System PATH**.
+- **Linux**: `sudo apt install libimage-exiftool-perl`
+- **macOS**: `brew install exiftool`
+
+### Python Setup
+
 ```bash
 git clone https://github.com/pmatorras/stock-tagger
 cd stock-tagger
@@ -21,6 +30,7 @@ python -m venv .venv
 # Linux:
 source .venv/bin/activate
 
+# Install dependencies
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm

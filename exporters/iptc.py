@@ -2,20 +2,21 @@ import subprocess
 import shutil
 
 def write_iptc(image_path: str, caption: str, keywords: list[str]):
+
     if not shutil.which("exiftool"):
-        print("  WARNING: exiftool not found in PATH. Skipping IPTC write.")
-        print("  Install from https://exiftool.org (Windows) or via apt/dnf (Linux)")
+        print("WARNING: exiftool not found in PATH. Skipping IPTC write.")
+        print("Install from https://exiftool.org (Windows) or apt/dnf (Linux)")
         return
     
     kw_args = []
     for kw in keywords:
         kw_args += [f"-IPTC:Keywords={kw}"]
-
+    
     cmd = [
         "exiftool",
         "-overwrite_original",
         f"-IPTC:Caption-Abstract={caption}",
-        f"-IPTC:ObjectName={caption[:64]}",  # title, max 64 chars
+        f"-IPTC:ObjectName={caption[:64]}",
         *kw_args,
         image_path
     ]
